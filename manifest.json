@@ -1,0 +1,35 @@
+{
+  "name": "csv-viewer",
+  "version": "1.1.1",
+  "description": "Delimited data viewer with auto-delimiter detection, column sorting, filtering, and summary statistics",
+  "extensions": [
+    "csv",
+    "tsv",
+    "tab",
+    "csv.gz",
+    "tsv.gz"
+  ],
+  "entry": "index.js",
+  "style": "style.css",
+  "data_source": {
+    "type": "text",
+    "row_count": "tail -n +2 '{file}' | wc -l",
+    "metadata": "head -1 '{file}'",
+    "rows": "tail -n +2 '{file}' | sed -n '{start},{end}p'",
+    "col_headers": [],
+    "meta_parse": "none",
+    "allow_nonzero_exit": false,
+    "fallback": [
+      {
+        "type": "docker",
+        "image": "ubuntu:22.04",
+        "row_count": "tail -n +2 '{file}' | wc -l",
+        "metadata": "head -1 '{file}'",
+        "rows": "tail -n +2 '{file}' | sed -n '{start},{end}p'",
+        "col_headers": [],
+        "meta_parse": "none",
+        "allow_nonzero_exit": false
+      }
+    ]
+  }
+}
